@@ -1,0 +1,326 @@
+/*
+ * Arucado Zero
+ *
+ * Neutral greys only. Surfaces share one background and are separated by lines.
+ *   hover     = outline
+ *   selected  = inversion
+ *
+ * 1. Shared       grey scale and typography, independent of the colour scheme
+ * 2. Dark palette roles picked from the grey scale
+ * 3. Semantics    Obsidian variables mapped to the palette
+ * 4. Hover        outlines
+ * 5. Inversion    selected items, highlights, text selection
+ * 6. Components   fixes that variables alone cannot cover
+ *
+ * Light scheme (later): add a .theme-light block with its own roles after
+ * section 2 and extend the selectors in section 3 to
+ * ".theme-dark, .theme-light". Sections 4-6 need no changes.
+ */
+
+/* 1. Shared ---------------------------------------------------------------- */
+
+body {
+  /* Grey scale: the number is the lightness in % */
+  --az-clr-black: hsl(0, 0%, 0%);
+  --az-clr-gray-10: hsl(0, 0%, 10%);
+  --az-clr-gray-20: hsl(0, 0%, 20%);
+  --az-clr-gray-30: hsl(0, 0%, 30%);
+  --az-clr-gray-40: hsl(0, 0%, 40%);
+  --az-clr-gray-50: hsl(0, 0%, 50%);
+  --az-clr-gray-60: hsl(0, 0%, 60%);
+  --az-clr-gray-70: hsl(0, 0%, 70%);
+  --az-clr-gray-80: hsl(0, 0%, 80%);
+  --az-clr-gray-90: hsl(0, 0%, 90%);
+  --az-clr-white: hsl(0, 0%, 100%);
+
+  /* Fonts chosen by the user in Settings > Appearance still take precedence. */
+  --font-text-theme: "JetBrains Mono";
+  --font-interface-theme: "JetBrains Mono";
+  --font-monospace-theme: "JetBrains Mono";
+
+  /* Light text, bold at 300 + 400 = 700 */
+  --font-weight: var(--font-light);
+  --bold-modifier: 400;
+  --input-font-weight: var(--font-weight);
+
+  /* Headings share one weight and differ by size only */
+  --h1-weight: var(--font-bold);
+  --h2-weight: var(--font-bold);
+  --h3-weight: var(--font-bold);
+  --h4-weight: var(--font-bold);
+  --h5-weight: var(--font-bold);
+  --h6-weight: var(--font-bold);
+
+  /* Obsidian only derives bold from --font-weight; body text needs it set. */
+  font-weight: var(--font-weight);
+}
+
+/* 2. Dark palette ---------------------------------------------------------- */
+
+.theme-dark {
+  --az-bg: var(--az-clr-black);
+  --az-fg: var(--az-clr-gray-80);
+  --az-line: var(--az-clr-gray-20); /* separators and scrollbars */
+
+  /* Same value as --az-fg. RGB twins: deprecated in Obsidian 1.13, still read by some plugins */
+  --az-fg-rgb: 204, 204, 204;
+
+  /* Accent equals the foreground; a user accent colour still overrides it. */
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 80%;
+}
+
+/* 3. Semantics ------------------------------------------------------------- */
+
+.theme-dark {
+  /* Base scale: up to 25 surfaces, 30 separators, above outlines and text */
+  --color-base-00: var(--az-bg);
+  --color-base-05: var(--az-bg);
+  --color-base-10: var(--az-bg);
+  --color-base-20: var(--az-bg);
+  --color-base-25: var(--az-bg);
+  --color-base-30: var(--az-line);
+  --color-base-35: var(--az-fg);
+  --color-base-40: var(--az-fg);
+  --color-base-50: var(--az-fg);
+  --color-base-60: var(--az-fg);
+  --color-base-70: var(--az-fg);
+  --color-base-100: var(--az-fg);
+
+  /* Extended colours: syntax highlighting, callouts, canvas, graph */
+  --color-red: var(--az-fg);
+  --color-orange: var(--az-fg);
+  --color-yellow: var(--az-fg);
+  --color-green: var(--az-fg);
+  --color-cyan: var(--az-fg);
+  --color-blue: var(--az-fg);
+  --color-purple: var(--az-fg);
+  --color-pink: var(--az-fg);
+  --color-red-rgb: var(--az-fg-rgb);
+  --color-orange-rgb: var(--az-fg-rgb);
+  --color-yellow-rgb: var(--az-fg-rgb);
+  --color-green-rgb: var(--az-fg-rgb);
+  --color-cyan-rgb: var(--az-fg-rgb);
+  --color-blue-rgb: var(--az-fg-rgb);
+  --color-purple-rgb: var(--az-fg-rgb);
+  --color-pink-rgb: var(--az-fg-rgb);
+  --callout-quote: var(--az-fg);
+  --canvas-color: var(--az-fg);
+
+  /* Surfaces */
+  --background-secondary-alt: var(--az-bg);
+  --background-modifier-hover: transparent;
+  --background-modifier-active-hover: transparent;
+  --background-modifier-cover: transparent;
+  --background-modifier-message: var(--az-bg);
+  --color-secondary-2: var(--az-bg);
+  --color-secondary-3: var(--az-bg);
+  --color-secondary-4: var(--az-bg);
+  --color-secondary-5: var(--az-bg);
+  --color-secondary-6: var(--az-bg);
+  --embed-actions-background: var(--az-bg);
+  --drag-ghost-background: var(--az-bg);
+  --drag-ghost-text-color: var(--az-fg);
+  --table-selection: transparent;
+
+  /* Text */
+  /* Obsidian lightens these; keep them equal to the accent. */
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent);
+  --text-on-accent: var(--az-bg);
+  --text-on-accent-inverted: var(--az-fg);
+  --text-selection: var(--az-fg);
+  --text-highlight-bg: var(--az-fg);
+  --notice-color: var(--az-fg);
+  --tooltip-color: var(--az-fg);
+  --icon-opacity: 1;
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--az-fg);
+
+  /* Controls: outlined, thicker outline on hover */
+  --interactive-normal: var(--az-bg);
+  --interactive-hover: var(--az-bg);
+  --input-shadow: 0 0 0 1px var(--az-fg);
+  --input-shadow-hover: 0 0 0 2px var(--az-fg);
+  --toggle-background: var(--az-bg);
+  --toggle-thumb-color: var(--az-fg);
+  --toggle-thumb-shadow: none;
+  --slider-thumb-background: var(--az-fg);
+  --stepper-divider-color: var(--az-line);
+  --pill-border-color: var(--az-fg);
+
+  /* Lines */
+  --tab-divider-color: var(--az-line);
+  --code-inline-border-color: var(--az-fg);
+  --code-border-width: 1px;
+  --code-inline-border-width: 1px;
+  --tag-background: transparent;
+  --tag-background-hover: var(--az-fg);
+  --tag-color-hover: var(--az-bg);
+  --tag-border-width: 1px;
+  --tag-border-color: var(--az-fg);
+  --tag-border-color-hover: var(--az-fg);
+  --indentation-guide-color: var(--az-fg);
+  --indentation-guide-color-active: var(--az-fg);
+  --scrollbar-thumb-bg: var(--az-line);
+  --scrollbar-active-thumb-bg: var(--az-line);
+}
+
+/* 4. Hover ----------------------------------------------------------------- */
+
+.clickable-icon:not([aria-disabled="true"]):hover,
+.text-icon-button:hover,
+.tree-item-self.is-clickable:hover,
+.vertical-tab-nav-item:hover,
+.modal-sidebar-list-item:hover,
+.status-bar-item.mod-clickable:hover,
+.titlebar-button:hover,
+.canvas-control-item:hover,
+.workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* 5. Inversion ------------------------------------------------------------- */
+
+/* Variables are redefined too, so that nested icons, tags and labels follow. */
+.tree-item-self.is-active,
+.tree-item-self.is-selected,
+.vertical-tab-nav-item.is-active,
+.clickable-icon.is-active:not([aria-disabled="true"]),
+.nav-buttons-container .nav-action-button.is-active,
+.menu-item.selected:not(.is-label):not(.is-disabled),
+.suggestion-item.is-selected,
+.cm-tooltip-autocomplete > ul > li[aria-selected],
+.mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner,
+.setting-hotkey.has-conflict,
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight,
+.search-result-file-matched-text,
+.suggestion-highlight,
+.is-flashing {
+  --background-modifier-hover: var(--az-fg);
+  --background-modifier-active-hover: var(--az-fg);
+  --nav-item-background-active: var(--az-fg);
+  --nav-item-background-selected: var(--az-fg);
+  --nav-item-color-active: var(--az-bg);
+  --nav-item-color-selected: var(--az-bg);
+  --nav-tag-color: var(--az-bg);
+  --nav-tag-color-hover: var(--az-bg);
+  --nav-tag-color-active: var(--az-bg);
+  --text-normal: var(--az-bg);
+  --text-muted: var(--az-bg);
+  --text-faint: var(--az-bg);
+  --text-accent: var(--az-bg);
+  --text-error: var(--az-bg);
+  --text-warning: var(--az-bg);
+  --link-color: var(--az-bg);
+  --link-color-hover: var(--az-bg);
+  --link-external-color: var(--az-bg);
+  --link-external-color-hover: var(--az-bg);
+  --link-unresolved-color: var(--az-bg);
+  --icon-color: var(--az-bg);
+  --icon-color-hover: var(--az-bg);
+  --icon-color-active: var(--az-bg);
+  --icon-color-focused: var(--az-bg);
+  --collapse-icon-color: var(--az-bg);
+  --collapse-icon-color-collapsed: var(--az-bg);
+  background-color: var(--az-fg);
+  color: var(--az-bg);
+}
+
+::selection {
+  color: var(--az-bg);
+}
+
+/* Drawn behind the text, which cannot be recoloured here: outline instead. */
+.markdown-source-view.mod-cm6 .cm-selectionBackground {
+  --text-selection: transparent;
+  box-shadow: inset 0 0 0 1px var(--az-fg);
+}
+
+/* 6. Components ------------------------------------------------------------ */
+
+.callout {
+  --table-border-color: var(--az-line);
+  --bases-table-border-color: var(--az-line);
+  --bases-embed-border-color: var(--az-line);
+  border-color: var(--az-line);
+  background-color: transparent;
+}
+
+.checkbox-container {
+  box-shadow: inset 0 0 0 1px var(--az-fg);
+}
+
+.checkbox-container.is-enabled {
+  --toggle-thumb-color: var(--text-on-accent);
+}
+
+.tooltip,
+.notice {
+  border: 1px solid var(--az-fg);
+}
+
+/* Frames, not separators: Obsidian draws them in the separator colour. */
+.popover,
+.suggestion-container,
+.cm-tooltip.cm-tooltip-autocomplete,
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="password"] {
+  border-color: var(--az-fg);
+}
+
+button.mod-destructive:not(.mod-cta),
+.metadata-error-container,
+.view-header.is-highlighted::after,
+.workspace-leaf.is-highlighted::before {
+  background-color: transparent;
+}
+
+/* Obsidian hardcodes a white icon here, on what is now a light background. */
+.mod-linux .titlebar-button.mod-close:hover .svg-icon,
+.mod-windows .titlebar-button.mod-close:hover .svg-icon {
+  fill: var(--az-bg);
+  stroke: var(--az-bg);
+}
+
+/* Drop targets */
+.nav-folder.is-being-dragged-over,
+.tree-item-self.is-being-dragged-over {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--az-fg);
+}
+
+/* Canvas: coloured cards and groups */
+.canvas-node.is-themed .canvas-node-container {
+  border-color: var(--canvas-color);
+}
+
+.canvas-node.is-themed .canvas-node-content,
+.canvas-node-group .canvas-node-content,
+.canvas-group-label,
+.canvas-selection {
+  background-color: transparent;
+}
+
+/* Version history: removed and added text */
+.diff-line.mod-left,
+.diff-line.mod-right,
+.diff-line .diff-changed {
+  background-color: transparent;
+}
+
+.diff-line.mod-left .diff-changed {
+  text-decoration: line-through;
+}
+
+.diff-line.mod-right .diff-changed {
+  text-decoration: underline;
+}
